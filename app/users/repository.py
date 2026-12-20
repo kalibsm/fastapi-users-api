@@ -17,9 +17,9 @@ class UserRepository:
         statement = select(User).where(User.email == email)
         return self.session.exec(statement).first()
 
-    def list(self, offset: int = 0, limit: int = 20) -> List[User]:
+    def list(self, offset: int = 0, limit: int = 20) -> list[User]:
         statement = select(User).order_by(User.id).offset(offset).limit(limit)
-        return List(self.session.exec(statement).all())
+        return list(self.session.exec(statement).all())
 
     def add(self, user: User) -> User:
         self.session.add(user)

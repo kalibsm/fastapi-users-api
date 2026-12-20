@@ -1,0 +1,51 @@
+from typing import List
+
+from fastapi import APIRouter, Depends, Query
+from sqlmodel import Session
+
+from app.core.db import get_session
+from app.users.repository import UserRepository
+from app.users.schemas import UserCreate, UserRead, UserUpdate
+from app.users.service import UserService
+
+router = APIRouter(prefix="/users", tags=["users"])
+
+
+def get_user_service(session: Session = Depends(get_session)) -> UserService:
+    repo = UserRepository(session)
+    return UserService(repo)
+
+
+@router.post("/", response_model=UserRead, status_code=201)
+def create_user(
+    data: UserCreate, service: UserService = Depends(get_user_service)
+) -> UserRead:
+    return service.create(data)
+
+
+@router.get("/", response_model=List[UserRead])
+def list_users(
+    offset: int = 0,
+    limit: int = Query(default=10, le=100),
+    service: UserService = Depends(get_user_service),
+) -> list[UserRead]:
+    return service.list()
+
+
+@router.get("/{user_id}", response_model=UserRead)
+def get_user(
+    user_id: int, service: UserService = Depends(get_user_service)
+) -> UserRead:
+    return service.get_by_id(user_id)
+
+
+@router.patch("/{user_id}", response_model=UserRead)
+def update_user(
+    user_id: int, data: UserUpdate, service: UserService = Depends(get_user_service)
+) -> UserRead:
+    return service.update(user_id, data)
+
+
+@router.delete("/{user_id}", status_code=204)
+def delete_user(user_id: int, service: UserService = Depends(get_user_service)) -> None:
+    service.delete(user_id)
