@@ -1,10 +1,10 @@
 from contextlib import asynccontextmanager
 
+from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from sqlmodel import SQLModel
 
 from app.core.db import engine
-from fastapi import FastAPI, Request
-from sqlmodel import SQLModel
 from app.core.errors import ConflictError, NotFoundError
 from app.users.router import router as users_router
 

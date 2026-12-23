@@ -1,9 +1,9 @@
-from typing import List
-
-from sqlmodel import SQLModel, Field
 from enum import Enum
-from sqlalchemy import Column, Enum as SAEnum
+
+from sqlalchemy import Column
+from sqlalchemy import Enum as SAEnum
 from sqlalchemy.dialects.postgresql import ARRAY
+from sqlmodel import Field, SQLModel
 
 
 class Gender(str, Enum):
@@ -24,7 +24,7 @@ class User(SQLModel, table=True):
     middle_name: str | None = Field(default=None, max_length=100)
     last_name: str = Field(max_length=100)
     gender: Gender
-    roles: List[Role] = Field(
+    roles: list[Role] = Field(
         default_factory=lambda: [Role.USER],
         sa_column=Column(ARRAY(SAEnum(Role, name="role")), nullable=False),
     )

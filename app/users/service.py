@@ -1,5 +1,3 @@
-from typing import List
-
 from app.core.errors import ConflictError, NotFoundError
 from app.users.models import User
 from app.users.repository import UserRepository
@@ -7,7 +5,6 @@ from app.users.schemas import UserCreate, UserUpdate
 
 
 class UserService:
-
     def __init__(self, repo: UserRepository) -> None:
         self.repo = repo
 
@@ -34,9 +31,12 @@ class UserService:
         user = self.get_by_id(user_id)
         changes = data.model_dump(exclude_unset=True)
 
-        if "email" in changes and changes["email"] != user.email:
-            if self.repo.get_by_email(changes["email"]):
-                raise ConflictError("email already registered")
+        if (
+            "email" in changes
+            and changes["email"] != user.email
+            and self.repo.get_by_email(changes["email"])
+        ):
+            raise ConflictError("email already registered")
 
         for field, value in changes.items():
             setattr(user, field, value)

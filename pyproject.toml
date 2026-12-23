@@ -9,3 +9,10 @@ dependencies = [
     "pydantic[email]>=2.14.3",
     "sqlmodel>=0.0.50",
 ]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

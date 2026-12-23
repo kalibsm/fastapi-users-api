@@ -1,5 +1,3 @@
-from typing import List
-
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 from app.users.models import Gender, Role
@@ -14,10 +12,10 @@ class UserCreate(BaseModel):
 
 
 class UserUpdate(BaseModel):
-    email: EmailStr | None
-    first_name: str | None = Field(min_length=1, max_length=255)
+    email: EmailStr | None = None
+    first_name: str | None = Field(default=None, min_length=1, max_length=255)
     middle_name: str | None = Field(default=None, max_length=255)
-    last_name: str | None = Field(min_length=1, max_length=255)
+    last_name: str | None = Field(default=None, min_length=1, max_length=255)
     gender: Gender | None = None
 
 
@@ -30,4 +28,4 @@ class UserRead(BaseModel):
     middle_name: str | None
     last_name: str
     gender: Gender
-    roles: List[Role]
+    roles: list[Role]
